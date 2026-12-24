@@ -1,0 +1,5 @@
+{
+  "deepfake":  {"enabled": true, "path": "deepfake/ewnetai_E2_small.pt", "backbone": "deepfake/dinov2_backbone.pt"},
+  "receipt":   {"enabled": true, "path": "receipt", "weights": "tamper_docs_best_recovered.pt"},
+  "fake_type": {"enabled": true, "path": "fake_type", "weights": "T_ln.pt", "backbone": "deepfake/dinov2_backbone.pt"}
+}

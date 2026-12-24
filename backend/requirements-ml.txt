@@ -1,0 +1,7 @@
+# Installed in the API image after requirements.txt, with --index-url https://download.pytorch.org/whl/cpu for torch
+torch
+timm
+segmentation-models-pytorch
+requests
+# facenet-pytorch (face detector for the fake-type model) must be installed WITHOUT dependencies so it does not replace torch:
+#   pip install --no-deps facenet-pytorch

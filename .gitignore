@@ -1,0 +1,34 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+frontend/.env.local
+# python / node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.next/
+# data that must never be committed
+*.db
+*.sqlite3
+private_storage/
+backups/
+uploads/
+# model weights stay out of Git (config files in model_artifacts/ are kept)
+model_artifacts/**/*.pt
+model_artifacts/**/*.pth
+model_artifacts/**/*.onnx
+model_artifacts/**/*.bin
+model_artifacts/**/*.h5
+model_artifacts/**/*.keras
+model_artifacts/**/*.safetensors
+model_artifacts/**/*.pkl
+# editor / OS / build output
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.zip

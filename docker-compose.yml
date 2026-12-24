@@ -1,0 +1,55 @@
+# Production-style stack on ONE machine. Only nginx publishes ports.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ewunet
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ewunet
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U ewunet"], interval: 10s, timeout: 5s, retries: 10 }
+
+  api:
+    build:
+      context: ./backend
+      args:
+        INSTALL_ML: ${INSTALL_ML:-true}
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      EWUNET_ENV: production
+      EWUNET_SECRET_KEY: ${EWUNET_SECRET_KEY:?set EWUNET_SECRET_KEY in .env}
+      EWUNET_DATABASE_URL: postgresql+psycopg://ewunet:${POSTGRES_PASSWORD}@db:5432/ewunet
+      EWUNET_ALLOWED_ORIGINS: '["${PUBLIC_URL:?set PUBLIC_URL in .env}"]'
+      EWUNET_FRONTEND_BASE_URL: ${PUBLIC_URL}
+      EWUNET_COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      EWUNET_STORAGE_DIR: /data/uploads
+      EWUNET_MODEL_REGISTRY: /models/registry.json
+      EWUNET_MAIL_BACKEND: smtp
+      EWUNET_MAIL_FROM: ${MAIL_FROM}
+      EWUNET_SMTP_HOST: ${SMTP_HOST}
+      EWUNET_SMTP_PORT: ${SMTP_PORT:-587}
+      EWUNET_SMTP_USER: ${SMTP_USER}
+      EWUNET_SMTP_PASSWORD: ${SMTP_PASSWORD}
+    volumes:
+      - uploads:/data/uploads
+      - ./model_artifacts:/models:ro
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://localhost:8000/api/v1/health')"], interval: 15s, timeout: 5s, retries: 5, start_period: 60s }
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    restart: unless-stopped
+    depends_on: [api]
+
+  nginx:
+    image: nginx:1.27
+    restart: unless-stopped
+    depends_on: [api, web]
+    ports: ["80:80"]   # add "443:443" and a certificate when you enable HTTPS (see docs/DEPLOYMENT.md)
+    volumes: [./infrastructure/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro, ./infrastructure/nginx/proxy.inc:/etc/nginx/conf.d/proxy.inc:ro]
+
+volumes: { pgdata: {}, uploads: {} }

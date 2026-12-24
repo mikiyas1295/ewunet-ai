@@ -1,0 +1,24 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --bg: 246 248 247; --surface: 255 255 255; --line: 224 231 228; --ink: 12 27 23; --mute: 86 102 97; --brand: 6 110 88; --ok: 22 128 74; --warn: 170 102 8; --bad: 190 40 40; --glow: 16 185 129; --shadow: 0 1px 2px rgb(12 27 23 / .05), 0 12px 32px -18px rgb(12 27 23 / .22); }
+.dark { --bg: 7 14 13; --surface: 14 24 22; --line: 34 52 47; --ink: 232 241 238; --mute: 146 166 159; --brand: 45 190 150; --ok: 74 200 125; --warn: 230 170 60; --bad: 244 110 110; --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 18px 40px -20px rgb(0 0 0 / .8); }
+body { @apply bg-bg text-ink font-sans antialiased; min-height: 100vh; background-image: radial-gradient(60rem 30rem at 85% -10%, rgb(var(--glow) / .10), transparent 70%), radial-gradient(40rem 25rem at -10% 0%, rgb(var(--brand) / .08), transparent 70%); background-attachment: fixed; }
+h1 { letter-spacing: -.025em; } h2 { letter-spacing: -.012em; }
+main { animation: rise .45s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card { @apply rounded-2xl border border-line bg-surface p-6; box-shadow: var(--shadow); transition: border-color .2s, transform .2s; }
+.card:hover { border-color: rgb(var(--brand) / .35); }
+.lift:hover { transform: translateY(-3px); }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50 disabled:cursor-not-allowed active:scale-[.98]; }
+.btn-primary { @apply btn bg-brand text-white hover:brightness-110; box-shadow: 0 8px 20px -10px rgb(var(--brand) / .8); }
+.dark .btn-primary { color: rgb(4 20 16); }
+.btn-ghost { @apply btn border border-line bg-surface hover:border-brand hover:text-brand; }
+.btn-danger { @apply btn border border-bad/40 text-bad hover:bg-bad/10; }
+.input { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm transition; }
+.input:focus { outline: none; border-color: rgb(var(--brand)); box-shadow: 0 0 0 4px rgb(var(--brand) / .15); }
+.label { @apply mb-1.5 block text-sm font-medium; }
+/* sign-in, register and reset pages */
+main.max-w-sm { @apply my-10 max-w-md rounded-3xl border border-line bg-surface px-8 py-10; box-shadow: var(--shadow); }
+table th { @apply text-xs font-semibold uppercase tracking-wide text-mute; }
+table tbody tr { transition: background .15s; } table tbody tr:hover { background: rgb(var(--brand) / .06); }
+dialog { box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

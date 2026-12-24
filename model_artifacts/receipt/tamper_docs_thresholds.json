@@ -1,0 +1,21 @@
+{
+ "model_version": "eumnet-docs-v6",
+ "task": "docs",
+ "encoder": "resnet50",
+ "tile": 512,
+ "stride": 384,
+ "max_side": 1280,
+ "topk_frac": 0.0002,
+ "min_k": 100,
+ "pixel_threshold": 0.2,
+ "image_threshold": 0.3497320353984836,
+ "inconclusive_margin": 0.15,
+ "mean": [0.48500001430511475, 0.4560000002384186, 0.4059999883174896],
+ "std": [0.2290000021457672, 0.2240000069141388, 0.22499999403953552],
+ "epochs_trained": 24,
+ "best_val_pixel_f1": 0.7519163596464739,
+ "fpr_cap": 0.03,
+ "test_all": {"auc": 0.8715501582496217, "acc": 0.8181818181818182, "recall": 0.6767441860465117, "false_positive_rate": 0.0378698224852071},
+ "created": "2026-12-11 16:04",
+ "test_real": {"source_receipts": 77, "images": 1804, "recall": 0.8603104212860311, "false_positive_rate": 0.02328159645232816}
+}
