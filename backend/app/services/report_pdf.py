@@ -7,6 +7,8 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
+from reportlab.graphics.barcode import qr
+from reportlab.graphics.shapes import Drawing
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from app.inference import interpretation as I
@@ -18,7 +20,7 @@ LABEL_TEXT = {I.LIKELY_AUTHENTIC: "Likely authentic", I.SUSPICIOUS: "Suspicious"
               I.INCONCLUSIVE: "Inconclusive", I.R_INDICATORS: "Suspicious indicators detected", I.R_NONE: "No strong indicators detected"}
 
 
-def build_pdf(a: Analysis) -> bytes:
+def build_pdf(a: Analysis, verify_url: str | None = None) -> bytes:
     ss = getSampleStyleSheet()
     small = ParagraphStyle("small", parent=ss["BodyText"], fontSize=8.5, leading=11, textColor=colors.HexColor("#444444"))
     body = ss["BodyText"]
@@ -60,5 +62,12 @@ def build_pdf(a: Analysis) -> bytes:
     for n in notes + [I.DISCLAIMER]:
         done += [Paragraph(escape(n), body), Spacer(1, 4)]
     done.append(Paragraph("The uploaded file is not included in this report.", small))
+    if verify_url:
+        code = qr.QrCodeWidget(verify_url)
+        x0, y0, x1, y1 = code.getBounds()
+        size = 32 * mm
+        box = Drawing(size, size, transform=[size / (x1 - x0), 0, 0, size / (y1 - y0), 0, 0])
+        box.add(code)
+        done += [Spacer(1, 6 * mm), Paragraph("Scan to verify this result. The link shows the verdict only and expires in 30 days.", getSampleStyleSheet()["Normal"]), box]
     doc.build(done)
     return buf.getvalue()

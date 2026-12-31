@@ -27,7 +27,11 @@ def download_report(analysis_id: UUID, user: User = Depends(current_user), db: S
     a = owned(db, user, analysis_id)
     if a.status != AnalysisStatus.completed or not a.prediction:
         raise err(409, "not_ready", "The analysis has no completed result yet.")
-    return Response(build_pdf(a), media_type="application/pdf",
+    raw = new_token()  # verification link for the QR code: verdict only, 30 days, revocable
+    db.add(Report(analysis_id=a.id, share_token_hash=token_hash(raw), share_expires_at=datetime.now(timezone.utc) + timedelta(days=30)))
+    db.add(AuditLog(actor_id=user.id, action="share_created", target=str(a.id)))
+    db.commit()
+    return Response(build_pdf(a, f"{get_settings().frontend_base_url}/verify/{raw}"), media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="ewunet-report-{str(a.id)[:8]}.pdf"'})
 
 
