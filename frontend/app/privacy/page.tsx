@@ -1,7 +1,7 @@
 import { LegalPage, Section } from "@/components/Legal";
 
 const sections: Section[] = [
-  ["Who we are", ["Ewunet AI is operated by [OPERATOR NAME AND ADDRESS]. Contact: [SUPPORT EMAIL]. Last updated: [DATE]."]],
+  ["Who we are", ["Ewunet AI is operated by the Ewunet AI project team, Department of Data Science, Debre Berhan University, Ethiopia. Contact us through the Contact page. Last updated: December 2026."]],
   ["What we collect", [
     "Account details: your email address, your name (optional), your language, and your password. The password is stored only as a one-way hash, never in readable form. If you turn on two-factor sign-in we also store the authenticator secret and hashes of your recovery codes.",
     "Files you submit: images, videos and receipt screenshots you choose to analyse. Receipt screenshots can contain financial details. We use them only to run the check you asked for.",
@@ -14,18 +14,18 @@ const sections: Section[] = [
   ["How long we keep things", [
     "Uploaded files are deleted automatically after the number of days you choose in Settings (the default is 30; you can choose 1 to 365).",
     "Your results stay until you delete them. Deleting an analysis removes its file and its result.",
-    "Shared report links show only the result category, never your file. They expire automatically and you can revoke them at any time.",
+    "Shared report links show only the result category, never your file. They expire automatically and you can revoke them at any time. Each downloaded PDF report contains a QR code with such a link, valid for 30 days.",
     "If you delete your account, your files and results are deleted, and your email, name and password are erased from the account record.",
-    "Backups: [OPERATOR: describe backup frequency and how long backups are kept]. Deleted data can remain in backups until they are replaced."]],
+    "Backups are kept on the project team's own computer until the team removes them. Deleted data can remain in a backup until then."]],
   ["Who else can see your data", [
-    "Our hosting provider ([HOSTING PROVIDER]) and email provider ([EMAIL PROVIDER]) process data on our behalf to run the service and send account emails. Administrators can see account details and counts, but the administrator pages do not show your files or file names.",
-    "We may disclose information if the law requires it: [OPERATOR: describe your process]."]],
+    "The service runs on the project team's computer. Network and email providers process data when they carry connections or send account emails. Administrators can see account details and counts, but the administrator pages do not show your files or file names.",
+    "We may disclose information if the law requires it."]],
   ["Security", [
     "Files are stored privately and are never served publicly. Access is checked on every request. Connections use HTTPS when the service is deployed with it. No system is perfectly secure, and we cannot promise that data will never be exposed."]],
   ["Your choices", [
-    "You can change your details, retention period and password in Settings, delete any analysis, and delete your account. For other requests, contact [SUPPORT EMAIL]."]],
-  ["Children", ["[OPERATOR: state the minimum age for using the service.]"]],
+    "You can change your details, retention period and password in Settings, delete any analysis, and delete your account. For other requests, use the Contact page."]],
+  ["Children", ["The service is intended for people aged 18 or older."]],
   ["Law and changes", [
-    "[OPERATOR: state the country whose law applies and confirm what the current data protection law there requires of you.] We will post changes on this page and update the date above."]],
+    "The laws of Ethiopia apply. We will post changes on this page and update the date above."]],
 ];
 export default function Privacy() { return <LegalPage title="Privacy Policy" sections={sections} />; }

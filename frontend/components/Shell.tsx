@@ -1,4 +1,5 @@
 "use client";
+import logo from "./logo.png";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
@@ -7,7 +8,7 @@ import { useT } from "@/lib/i18n";
 import { api } from "@/lib/api";
 
 function Logo() {
-  return <span aria-hidden className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white shadow-lg"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>;
+  return <img src={logo.src} alt="Ewunet AI" className="h-10 w-auto rounded-lg bg-white px-2 py-1" />;
 }
 const ICONS: Record<string, string> = {
   "/dashboard": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
@@ -33,7 +34,7 @@ export function ThemeLang() {
 export function PublicNav() {
   const { t } = useT(); const { user } = useAuth();
   return <header className="sticky top-0 z-40 border-b border-line bg-surface/80 backdrop-blur"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-    <Link href="/" className="flex items-center gap-2.5 text-lg font-bold"><Logo />{t("app")}</Link>
+    <Link href="/" className="flex items-center gap-2.5 text-lg font-bold"><Logo /></Link>
     <nav className="flex items-center gap-3 text-sm"><Link href="/about" className="hidden sm:block">About</Link>
       <ThemeLang />
       {user ? <Link className="btn-primary" href="/dashboard">{t("dashboard")}</Link> : <><Link href="/login" className="btn-ghost">{t("signIn")}</Link><Link href="/register" className="btn-primary">{t("signUp")}</Link></>}
@@ -51,7 +52,7 @@ export function AppShell({ children, admin = false }: { children: ReactNode; adm
   const links = [["/dashboard", t("dashboard")], ["/deepfake", t("deepfake")], ["/receipts", t("receipts")], ["/history", t("history")], ["/settings", t("settings")], ...(user.role === "admin" ? [["/admin", t("admin")]] : [])];
   return <div className="min-h-screen md:flex">
     <aside className="border-b border-line bg-surface md:sticky md:top-0 md:h-screen md:w-64 md:border-b-0 md:border-r">
-      <div className="flex items-center justify-between p-4"><Link href="/dashboard" className="flex items-center gap-2.5 text-lg font-bold"><Logo />{t("app")}</Link></div>
+      <div className="flex items-center justify-between p-4"><Link href="/dashboard" className="flex items-center gap-2.5 text-lg font-bold"><Logo /></Link></div>
       <nav aria-label="Main" className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
         {links.map(([h, l]) => <Link key={h} href={h} aria-current={path.startsWith(h) ? "page" : undefined} className={`flex items-center gap-3 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm transition ${path.startsWith(h) ? "bg-brand/10 font-semibold text-brand" : "text-mute hover:bg-line/50 hover:text-ink"}`}><svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[h]} /></svg>{l}</Link>)}
       </nav></aside>
